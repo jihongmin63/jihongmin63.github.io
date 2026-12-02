@@ -1,0 +1,45 @@
+---
+const { lang, href } = Astro.props;
+const other = lang === 'ko' ? 'en' : 'ko';
+const label = other === 'ko' ? '한국어로 전환' : 'Switch to English';
+---
+<a class="language-switcher" data-language-switch href={href} hreflang={other} lang={other} aria-label={label} title={label}>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="9" />
+    <ellipse cx="12" cy="12" rx="4" ry="9" />
+    <path d="M3 12h18" />
+  </svg>
+</a>
+
+<style>
+  .language-switcher {
+    position: fixed;
+    z-index: 100;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #b5beca;
+    border-radius: 50%;
+    background: #fff;
+    color: #2d3750;
+    box-shadow: 0 2px 8px #202c3c12;
+    text-decoration: none;
+  }
+  .language-switcher:hover { background: #eef2f6; border-color: #7e8da2; }
+  .language-switcher:focus-visible { outline: 2px solid #426797; outline-offset: 4px; }
+  @media print { .language-switcher { display: none; } }
+</style>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-language-switch]')) {
+    const path = link.getAttribute('href')!;
+    const retainSection = () => { link.href = path + window.location.hash; };
+    retainSection();
+    window.addEventListener('hashchange', retainSection);
+    link.addEventListener('click', retainSection);
+  }
+</script>

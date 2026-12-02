@@ -22,14 +22,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .home-shell .site-header { border: 0; }
 .wordmark { justify-self: start; font-size: 17px; font-weight: 700; letter-spacing: -.045em; text-decoration: none; white-space: nowrap; }
 .wordmark span, .card-front h1 span { color: #678477; }
-.section-nav, .language-nav { display: flex; align-items: center; white-space: nowrap; }
+.section-nav { display: flex; align-items: center; white-space: nowrap; }
 .section-nav { gap: clamp(18px, 2.5vw, 36px); font-size: 14px; }
 .section-nav a { text-decoration: none; color: #65716a; }
 .section-nav a[aria-current=page] { color: #1d2522; }
-.language-nav { grid-column: 3; justify-self: end; gap: 10px; font-size: 12px; letter-spacing: .08em; }
-.language-nav a { text-decoration: none; color: #89938d; }
-.language-nav a[aria-current=page] { color: #1d2522; font-weight: 700; }
-.language-nav span { color: #b5beb7; }
 
 .home-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 0 44px; }
 .card-block { width: min(100%, 900px); }
@@ -98,7 +94,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (max-width: 800px) {
   .site-header { grid-template-columns: 1fr auto; gap: 0 24px; padding: 24px 0; }
   .section-nav { grid-column: 1 / -1; grid-row: 2; justify-self: start; padding-top: 22px; }
-  .language-nav { grid-column: 2; grid-row: 1; }
   .home-main { padding: 42px 0; }
   .research-item { grid-template-columns: 1fr; gap: 8px; }
 }

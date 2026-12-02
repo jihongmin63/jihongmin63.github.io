@@ -247,11 +247,9 @@ const base = import.meta.env.BASE_URL;
   </section>
   <footer class="footer">
     <span>{cv.updated}</span>
-    <nav class="other-pages" lang={lang} aria-label={lang === 'ko' ? '다른 페이지와 언어' : 'Other pages and languages'}>
+    <nav class="other-pages" lang={lang} aria-label={lang === 'ko' ? '다른 페이지' : 'Other pages'}>
       <a href={localizedPath(lang, 'cinema', base)}>{c.cinema}</a>
       <a href={localizedPath(lang, 'writing', base)}>{c.writing}</a>
-      <a href={localizedPath('ko', '', base)} lang="ko" aria-current={lang === 'ko' ? 'page' : undefined}>KO</a>
-      <a href={localizedPath('en', '', base)} lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
     </nav>
   </footer>
 </main>

@@ -35,7 +35,7 @@ test('static build produces the home and all three pages in both languages', asy
       assert.match(html, new RegExp(`<html[^>]+lang="${lang}"`));
     }
   }
-  assert.match(await page(''), /ko\//);
+  assert.match(await page(''), /en\//);
 });
 
 test('home renders the CV with collapsed disclosures, inline Skills, and preserved destinations', async () => {

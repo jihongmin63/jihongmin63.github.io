@@ -23,7 +23,7 @@ The iterative previews compared a CV-first layout with a research explorer, then
 
 ## Integration decisions
 
-Reuse Astro and the existing `/ko/` and `/en/` entry points; retain the root redirect. Render the CV in Korean at `/ko/` and retain the approved English text at `/en/`, with matching language metadata. Keep personal names and official publication titles in their original form. Keep legacy cinema/writing routes and language navigation accessible through a compact footer. Redirect legacy research routes to the corresponding home research fragment rather than keeping outdated research text. Update the PDF at its existing public URL. Do not introduce Sites hosting or change deployment credentials/workflows.
+Reuse Astro and the existing `/ko/` and `/en/` entry points; redirect the root to English at `/en/` by default. Render the CV in Korean at `/ko/` and retain the approved English text at `/en/`, with matching language metadata. Keep personal names and official publication titles in their original form. Keep legacy cinema/writing routes accessible through a compact footer. Use one fixed globe control at the top right of every page to switch languages while retaining the current page and fragment. Redirect legacy research routes to the corresponding home research fragment rather than keeping outdated research text. Update the PDF at its existing public URL. Do not introduce Sites hosting or change deployment credentials/workflows.
 
 ## Validation
 
