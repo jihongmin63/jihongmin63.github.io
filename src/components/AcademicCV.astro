@@ -1,10 +1,7 @@
 ---
-import { copy } from '../lib/copy.mjs';
 import { cvCopy } from '../lib/cv-copy.mjs';
-import { localizedPath } from '../lib/site.mjs';
 
 const { lang } = Astro.props;
-const c = copy[lang];
 const cv = cvCopy[lang];
 const base = import.meta.env.BASE_URL;
 ---
@@ -247,10 +244,6 @@ const base = import.meta.env.BASE_URL;
   </section>
   <footer class="footer">
     <span>{cv.updated}</span>
-    <nav class="other-pages" lang={lang} aria-label={lang === 'ko' ? '다른 페이지' : 'Other pages'}>
-      <a href={localizedPath(lang, 'cinema', base)}>{c.cinema}</a>
-      <a href={localizedPath(lang, 'writing', base)}>{c.writing}</a>
-    </nav>
   </footer>
 </main>
 <script>

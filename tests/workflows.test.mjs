@@ -20,10 +20,9 @@ test('main pushes build and deploy the static dist folder to Pages', async () =>
   assert.ok(deploy.jobs.deploy.steps.some((step) => step.uses?.startsWith('actions/deploy-pages@')));
 });
 
-test('daily sync uses secrets and deploys the snapshot from the same run', async () => {
+test('manual sync uses secrets and deploys the snapshot from the same run', async () => {
   const sync = await workflow('sync-instagram.yml');
-  assert.equal(sync.on.schedule.length, 1);
-  assert.match(sync.on.schedule[0].cron, /^\d+ \d+ \* \* \*$/);
+  assert.equal(sync.on.schedule, undefined);
   assert.ok(sync.on.workflow_dispatch);
   assert.equal(sync.permissions.contents, 'write');
   assert.equal(sync.permissions.pages, 'write');

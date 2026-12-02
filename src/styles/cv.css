@@ -76,7 +76,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #426797;outline-offset:4p
 .skills dt{font-weight:700;margin-right:1rem}
 .skills dd{margin:0}
 .footer{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;padding:5px 0 30px;font-size:15px;color:var(--muted)}
-.other-pages{display:flex;flex-wrap:wrap;gap:16px}
 .skip{position:absolute;top:-100px;left:15px}
 .skip:focus{top:15px;background:#fff;padding:10px}
 

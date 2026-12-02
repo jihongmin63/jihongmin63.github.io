@@ -4,7 +4,7 @@ The user approved the final academic CV preview on December 2, 2026 and requeste
 
 ## Intent and content
 
-Present Ji-hong Min's academic CV faithfully, without added promotional copy or tags. Use the December 2 PDF supplied by the user. Preserve its descriptions, scholarship details, research materials, dates, and links. Keep the existing cinema and writing content accessible.
+Present Ji-hong Min's academic CV faithfully, without added promotional copy or tags. Use the December 2 PDF supplied by the user. Preserve its descriptions, scholarship details, research materials, dates, and links. Cinema and Writing are temporarily unpublished at the user's request; retain their source data for future use.
 
 ## Approved presentation
 
@@ -23,7 +23,7 @@ The iterative previews compared a CV-first layout with a research explorer, then
 
 ## Integration decisions
 
-Reuse Astro and the existing `/ko/` and `/en/` entry points; redirect the root to English at `/en/` by default. Render the CV in Korean at `/ko/` and retain the approved English text at `/en/`, with matching language metadata. Keep personal names and official publication titles in their original form. Keep legacy cinema/writing routes accessible through a compact footer. Use one fixed globe control at the top right of every page to switch languages while retaining the current page and fragment. Redirect legacy research routes to the corresponding home research fragment rather than keeping outdated research text. Update the PDF at its existing public URL. Do not introduce Sites hosting or change deployment credentials/workflows.
+Reuse Astro and the existing `/ko/` and `/en/` entry points; redirect the root to English at `/en/` by default. Render the CV in Korean at `/ko/` and retain the approved English text at `/en/`, with matching language metadata. Keep personal names and official publication titles in their original form. Remove Cinema/Writing routes and footer links, and suspend scheduled Instagram synchronization. Use one fixed globe control at the top right of every page to switch languages while retaining the current page and fragment. Redirect legacy research routes to the corresponding home research fragment rather than keeping outdated research text. Update the PDF at its existing public URL. Do not introduce Sites hosting or change deployment credentials or the main deployment workflow.
 
 ## Validation
 

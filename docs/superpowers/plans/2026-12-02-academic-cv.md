@@ -15,7 +15,7 @@
 - Preserve the latest CV content and links; use the exact CV font families.
 - All disclosure panels start collapsed; Skills folds only as a whole section, with inline values and no category controls.
 - Current position navigates within the page and reveals the PLRG content.
-- Keep cinema/writing data, routes, and workflows intact.
+- Retain cinema/writing data and supporting components, but remove their routes and navigation and suspend scheduled Instagram synchronization at the user's request.
 - Use the existing repository and publish to the already-authorized `origin/main`.
 
 ## Review Focus
@@ -35,7 +35,7 @@
 - Update `tests/site.test.mjs`; create `tests/cv-disclosures.test.mjs` using a minimal real DOM fixture.
 
 **Interfaces:**
-- `AcademicCV` takes `lang` (`ko` or `en`) and renders the CV in the selected language plus localized footer destinations.
+- `AcademicCV` takes `lang` (`ko` or `en`) and renders the CV in the selected language; the footer shows only the CV update date.
 - `initCvDisclosures(document, window)` initializes `.disclosure` buttons and same-page anchors within `[data-cv]`.
 - Each button names its panel with `aria-controls`; `aria-expanded` and `hidden` stay synchronized.
 
