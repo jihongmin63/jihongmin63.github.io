@@ -14,7 +14,7 @@ Present Ji-hong Min's academic CV faithfully, without added promotional copy or 
 - Consistent section rules, indentation and heading weights. No vertical content rules or rule above Materials.
 - Research institution names link to their existing websites; materials remain buttons. Advisor/Supervisor labels use the person's name without `Prof.`.
 - A right-aligned plus/minus control on each section, CV entry and research project. All start collapsed on an ordinary visit. Explicit fragment navigation opens its target and necessary content.
-- Skills has no collapse controls. Only labels are bold; each value follows its label inline with a gap, wrapping naturally only when necessary.
+- Skills has one control for the whole section and starts collapsed. Individual categories have no controls. Only labels are bold; each value follows its label inline with a gap, wrapping naturally only when necessary.
 - All content remains available without JavaScript and when printed. Respect reduced motion and keyboard navigation.
 
 ## Approaches considered

@@ -45,7 +45,7 @@ test('home renders the CV with collapsed disclosures, inline Skills, and preserv
     const cv = document.querySelector('[data-cv]');
     assert.ok(cv, 'The home must render the academic CV');
     const controls = [...cv.querySelectorAll('.disclosure')];
-    assert.equal(controls.length, 19);
+    assert.equal(controls.length, 20);
     for (const control of controls) {
       assert.equal(control.hidden, true, 'An unenhanced page must not expose inert controls');
       assert.equal(control.getAttribute('aria-expanded'), 'false');
@@ -53,7 +53,9 @@ test('home renders the CV with collapsed disclosures, inline Skills, and preserv
       assert.ok(document.getElementById(control.getAttribute('aria-labelledby')));
     }
     assert.equal(cv.querySelector('.position').getAttribute('href'), '#plrg');
-    assert.equal(cv.querySelector('#skills button'), null);
+    assert.equal(cv.querySelectorAll('#skills button').length, 1);
+    assert.equal(cv.querySelector('#skills button').getAttribute('aria-controls'), 'skills-body');
+    assert.equal(cv.querySelector('#skills-body button'), null);
     assert.equal(cv.querySelectorAll('#skills dt').length, 4);
     assert.equal(cv.querySelectorAll('#skills dd').length, 4);
     assert.match(cv.textContent, /Korean government scholarship for outstanding undergraduates/);

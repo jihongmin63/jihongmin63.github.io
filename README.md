@@ -14,7 +14,7 @@ npm run dev
 
 `npm run build`는 `dist/`에 게시 파일을 만든다. `/`에서 `/ko/` 홈으로 이동한다. 홈은 CV 원문의 영어 내용을 보여주는 문서 형태이며, 영화·글과 언어 전환은 하단 링크에서 접근한다. 기존 `/ko/research/`, `/en/research/` 주소는 해당 언어 홈의 Research Experience로 연결된다.
 
-CV 내용은 `src/components/AcademicCV.astro`, 디자인은 `src/styles/cv.css`, 펼침과 내부 이동은 `src/lib/cv-disclosures.mjs`에서 관리한다. 모든 펼침 항목은 기본적으로 접혀 있으며, Current position이나 특정 항목의 주소로 접근하면 해당 내용이 열린다. Skills는 항목명만 굵게 표시하는 항상 보이는 목록이다. JavaScript가 없거나 인쇄할 때는 전체 내용이 표시된다.
+CV 내용은 `src/components/AcademicCV.astro`, 디자인은 `src/styles/cv.css`, 펼침과 내부 이동은 `src/lib/cv-disclosures.mjs`에서 관리한다. 모든 펼침 항목은 기본적으로 접혀 있으며, Current position이나 특정 항목의 주소로 접근하면 해당 내용이 열린다. Skills는 섹션 전체만 여닫을 수 있고, 개별 항목은 항목명만 굵게 표시하며 내용을 옆에 이어 쓰는 목록이다. JavaScript가 없거나 인쇄할 때는 전체 내용이 표시된다.
 
 CV 파일은 `public/Jihong_Min_CV_2026_.pdf`이며 2026년 12월 2일 제공본을 사용한다. Linux Libertine·Linux Biolinum 폰트와 배포 라이선스는 `public/fonts/libertine/`에 있다. CV를 갱신할 때 PDF, 홈의 내용 및 업데이트 날짜를 함께 수정한다. 영화·글 페이지의 번역 문구는 `src/lib/copy.mjs`에서 관리한다.
 

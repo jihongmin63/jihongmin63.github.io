@@ -230,13 +230,18 @@ const base = import.meta.env.BASE_URL;
   </section>
 
   <section class="section" id="skills">
-    <h2>Skills</h2>
-    <dl class="skills">
-      <div class="skill-row"><dt>Programming</dt><dd>Python, OCaml, C</dd></div>
-      <div class="skill-row"><dt>Proof Assistants</dt><dd>Rocq, Lean 4</dd></div>
-      <div class="skill-row"><dt>Specification</dt><dd>SpecTec</dd></div>
-      <div class="skill-row"><dt>Languages</dt><dd>Korean (Native), English (TOEFL iBT 98; CEFR C1)</dd></div>
-    </dl>
+    <header class="unit-heading">
+      <h2 id="skills-title">Skills</h2>
+      <button class="disclosure" hidden type="button" aria-labelledby="skills-title" aria-expanded="false" aria-controls="skills-body"><span aria-hidden="true"></span></button>
+    </header>
+    <div class="disclosure-panel" id="skills-body" hidden>
+      <dl class="skills">
+        <div class="skill-row"><dt>Programming</dt><dd>Python, OCaml, C</dd></div>
+        <div class="skill-row"><dt>Proof Assistants</dt><dd>Rocq, Lean 4</dd></div>
+        <div class="skill-row"><dt>Specification</dt><dd>SpecTec</dd></div>
+        <div class="skill-row"><dt>Languages</dt><dd>Korean (Native), English (TOEFL iBT 98; CEFR C1)</dd></div>
+      </dl>
+    </div>
   </section>
   <footer class="footer">
     <span>CV updated December 2, 2026</span>

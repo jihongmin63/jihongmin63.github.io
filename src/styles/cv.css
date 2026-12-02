@@ -69,7 +69,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #426797;outline-offset:4p
 .materials-label{font-size:16px;color:#53565e}
 .authors,.venue{font-size:17px;line-height:1.65}
 .venue{color:#45484e}
-.skills{margin:21px 0 0}
+.skills{margin:0}
 .skill-row+.skill-row{margin-top:8px}
 .skills dt,.skills dd{display:inline}
 .skills dt{font-weight:700;margin-right:1rem}

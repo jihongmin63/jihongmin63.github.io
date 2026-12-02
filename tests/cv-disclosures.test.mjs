@@ -21,7 +21,7 @@ function fixture(hash = '') {
         <article id="ccnl"><button class="disclosure" aria-controls="ccnl-body" aria-expanded="true">CCNL</button><div id="ccnl-body">Loss-averse exploration</div></article>
       </div>
     </section>
-    <section id="skills"><dl><div><dt>Programming</dt><dd>Python, OCaml, C</dd></div></dl></section>
+    <section id="skills"><button class="disclosure" aria-controls="skills-body" aria-expanded="true">Skills</button><div id="skills-body"><dl><div><dt>Programming</dt><dd>Python, OCaml, C</dd></div></dl></div></section>
   </main></body></html>`);
   const observations = { scroll: null, focus: null, history: [] };
   const listeners = new Map();
@@ -50,14 +50,16 @@ function fixture(hash = '') {
   return { document, browser, observations, listeners, click, panel, toggle };
 }
 
-test('an ordinary visit closes every disclosure while Skills stays readable', () => {
-  const { document, panel, toggle } = fixture();
-  for (const id of ['research', 'plrg', 'predicate', 'survey', 'ccnl']) {
+test('an ordinary visit closes every disclosure, with Skills controlled as one group', () => {
+  const { document, panel, toggle, click } = fixture();
+  for (const id of ['research', 'plrg', 'predicate', 'survey', 'ccnl', 'skills']) {
     assert.equal(panel(id).hidden, true);
     assert.equal(toggle(id).getAttribute('aria-expanded'), 'false');
     assert.equal(toggle(id).hidden, false, 'Working controls become visible after initialization');
   }
-  assert.equal(document.querySelector('#skills [hidden]'), null);
+  click(toggle('skills'));
+  assert.equal(panel('skills').hidden, false);
+  assert.equal(panel('skills').querySelector('button'), null);
   assert.match(document.querySelector('#skills').textContent, /Python, OCaml, C/);
 });
 

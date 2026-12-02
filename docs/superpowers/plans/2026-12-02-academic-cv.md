@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Preserve the latest CV content and links; use the exact CV font families.
-- All disclosure panels start collapsed; Skills is always visible with inline values.
+- All disclosure panels start collapsed; Skills folds only as a whole section, with inline values and no category controls.
 - Current position navigates within the page and reveals the PLRG content.
 - Keep cinema/writing data, routes, and workflows intact.
 - Use the existing repository and publish to the already-authorized `origin/main`.
@@ -23,7 +23,7 @@
 - A link to hidden nested content opens ancestors and the intended destination without opening unrelated research.
 - Repeating Current position with the same fragment still opens a previously closed destination.
 - Malformed/unknown fragments and modified clicks preserve normal navigation behavior.
-- All panels are readable without JavaScript and in print; Skills never gets a toggle.
+- All panels are readable without JavaScript and in print; Skills has only a section toggle.
 - Production asset paths and legacy localized routes work with Astro's configured base.
 
 ### Task 1: Implement and verify the academic CV
