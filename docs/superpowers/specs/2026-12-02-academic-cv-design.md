@@ -23,8 +23,8 @@ The iterative previews compared a CV-first layout with a research explorer, then
 
 ## Integration decisions
 
-Reuse Astro and the existing `/ko/` and `/en/` entry points; retain the root redirect. Render the CV's approved English text in a `lang="en"` region. Keep legacy cinema/writing routes and language navigation accessible through a compact footer. Redirect legacy research routes to the corresponding home research fragment rather than keeping outdated research text. Update the PDF at its existing public URL. Do not introduce Sites hosting or change deployment credentials/workflows.
+Reuse Astro and the existing `/ko/` and `/en/` entry points; retain the root redirect. Render the CV in Korean at `/ko/` and retain the approved English text at `/en/`, with matching language metadata. Keep personal names and official publication titles in their original form. Keep legacy cinema/writing routes and language navigation accessible through a compact footer. Redirect legacy research routes to the corresponding home research fragment rather than keeping outdated research text. Update the PDF at its existing public URL. Do not introduce Sites hosting or change deployment credentials/workflows.
 
 ## Validation
 
-Cover collapsed initial state, independent nested controls, fragment navigation including repeated navigation, malformed/missing fragments, Skills remaining visible, content preservation and public assets. Run the complete test suite and static build, review the final diff, push to `origin/main`, and check the resulting deployment when accessible.
+Cover collapsed initial state, independent nested controls, fragment navigation including repeated navigation, malformed/missing fragments, Skills folding only as a whole section, content preservation and public assets. Run the complete test suite and static build, review the final diff, push to `origin/main`, and check the resulting deployment when accessible.

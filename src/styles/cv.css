@@ -5,7 +5,7 @@
 @font-face{font-family:"Linux Biolinum";src:url('/fonts/libertine/LinBiolinum_R.otf') format('opentype');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Linux Biolinum";src:url('/fonts/libertine/LinBiolinum_RB.otf') format('opentype');font-style:normal;font-weight:700;font-display:swap}
 
-:root{font-family:"Linux Libertine",Georgia,serif;font-size:18px;line-height:1.65;font-synthesis:none;color-scheme:light;color:#242424;background:#f1f2f4;--muted:#536070;--line:#d6d8dc;--link:#2d3750;--button-line:#b5beca;--date-width:178px;--column-gap:28px;--indent:20px}
+:root{font-family:"Linux Libertine",Georgia,"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",serif;font-size:18px;line-height:1.65;font-synthesis:none;color-scheme:light;color:#242424;background:#f1f2f4;--muted:#536070;--line:#d6d8dc;--link:#2d3750;--button-line:#b5beca;--date-width:178px;--column-gap:28px;--indent:20px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:25px}
 body{margin:0}
@@ -16,9 +16,10 @@ strong,b{font-weight:700}
 em{font-style:italic}
 [hidden]{display:none!important}
 .cv-sheet{width:min(1120px,calc(100% - 64px));margin:36px auto;padding:52px 64px 0;background:#fff;border:1px solid #b8bdc6;box-shadow:0 3px 15px #202c3c08}
+.cv-sheet:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
 .profile{padding-bottom:30px}
 .profile-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-h1,h2,.date,.button,.position-label,.disclosure,.footer{font-family:"Linux Biolinum",Arial,sans-serif}
+h1,h2,.date,.button,.position-label,.disclosure,.footer{font-family:"Linux Biolinum",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 h1{font-size:46px;line-height:1.1;font-weight:400}
 h2{font-size:22px;line-height:1.4;font-weight:700;letter-spacing:.02em;color:#383838}
 h3{font-size:19px;line-height:1.45;font-weight:700}
@@ -53,7 +54,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #426797;outline-offset:4p
 .entry+.entry{margin-top:29px}
 .entry-main{min-width:0}
 .entry-body{margin:4px 0 0 var(--indent)}
-.date{font-family:"Linux Biolinum",Arial,sans-serif;font-size:16px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.01em;color:var(--muted);line-height:1.55;padding-top:2px}
+.date{font-family:"Linux Biolinum",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.01em;color:var(--muted);line-height:1.55;padding-top:2px}
 .date-range{display:block}
 .date-note{display:block;font-size:14px;margin-top:3px;color:#646d79}
 .entry-body>p+p{margin-top:8px}

@@ -44,6 +44,7 @@ test('home renders the CV with collapsed disclosures, inline Skills, and preserv
     const { document } = parseHTML(html);
     const cv = document.querySelector('[data-cv]');
     assert.ok(cv, 'The home must render the academic CV');
+    assert.equal(cv.getAttribute('lang'), lang);
     const controls = [...cv.querySelectorAll('.disclosure')];
     assert.equal(controls.length, 20);
     for (const control of controls) {
@@ -58,9 +59,17 @@ test('home renders the CV with collapsed disclosures, inline Skills, and preserv
     assert.equal(cv.querySelector('#skills-body button'), null);
     assert.equal(cv.querySelectorAll('#skills dt').length, 4);
     assert.equal(cv.querySelectorAll('#skills dd').length, 4);
-    assert.match(cv.textContent, /Korean government scholarship for outstanding undergraduates/);
-    assert.match(cv.textContent, /KAIST fellowship awarded to selected top students/);
-    assert.match(cv.textContent, /prove equivalence in Rocq/);
+    if (lang === 'ko') {
+      assert.equal(cv.querySelector('#research-title').textContent, '연구 경력');
+      assert.match(cv.textContent, /이공계 우수 학부생에게 수여하는 대한민국 정부 장학금/);
+      assert.match(cv.textContent, /KAIST에서 선발한 우수 학생에게 수여하는 장학금/);
+      assert.match(cv.textContent, /Rocq에서 동치성을 증명/);
+    } else {
+      assert.equal(cv.querySelector('#research-title').textContent, 'Research Experience');
+      assert.match(cv.textContent, /Korean government scholarship for outstanding undergraduates/);
+      assert.match(cv.textContent, /KAIST fellowship awarded to selected top students/);
+      assert.match(cv.textContent, /prove equivalence in Rocq/);
+    }
     assert.equal(cv.querySelector('#plrg-title a').getAttribute('href'), 'https://plrg.kaist.ac.kr/');
     assert.equal(cv.querySelector('#ccnl-title a').getAttribute('href'), 'https://yulkanglab.org/');
     assert.match(html, new RegExp(`href="/${other}/"`));

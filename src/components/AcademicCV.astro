@@ -1,76 +1,78 @@
 ---
 import { copy } from '../lib/copy.mjs';
+import { cvCopy } from '../lib/cv-copy.mjs';
 import { localizedPath } from '../lib/site.mjs';
 
 const { lang } = Astro.props;
 const c = copy[lang];
+const cv = cvCopy[lang];
 const base = import.meta.env.BASE_URL;
 ---
-<main class="cv-sheet" data-cv lang="en">
-<a class="skip" href="#research">Skip to research</a>
+<main class="cv-sheet" data-cv lang={lang}>
+<a class="skip" href="#research">{cv.skipResearch}</a>
   <header class="profile">
     <div class="profile-top">
-      <h1>Ji-hong Min</h1>
-      <nav class="contact" aria-label="Contact and CV">
-        <a class="button" href="mailto:jihongmin.min@gmail.com">Email</a>
+      <h1 lang="en">Ji-hong Min</h1>
+      <nav class="contact" aria-label={cv.contactLabel}>
+        <a class="button" href="mailto:jihongmin.min@gmail.com">{cv.email}</a>
         <a class="button" href="https://github.com/jihongmin63" target="_blank" rel="noopener">GitHub</a>
         <a class="button primary" href={`${base}Jihong_Min_CV_2026_.pdf`} target="_blank" rel="noopener">CV</a>
       </nav>
     </div>
-    <p class="intro">I am interested in understanding the structure and behavior of complex computational systems—from programming languages under formal specification to models of learning and decision-making—through mathematical modeling, property-based testing, and mechanized reasoning.</p>
+    <p class="intro">{cv.intro}</p>
     <a class="position" href="#plrg">
-      <span class="position-label">Current position</span>
-      <span class="position-copy"><strong>Undergraduate Researcher</strong><span class="position-affiliation">PLRG, KAIST</span></span>
+      <span class="position-label">{cv.currentPosition}</span>
+      <span class="position-copy"><strong>{cv.undergraduateRole}</strong><span class="position-affiliation">{cv.currentAffiliation}</span></span>
     </a>
   </header>
 
   <section class="section" id="research">
     <header class="unit-heading">
-      <h2 id="research-title">Research Experience</h2>
+      <h2 id="research-title">{cv.research}</h2>
       <button class="disclosure" hidden type="button" aria-labelledby="research-title" aria-expanded="false" aria-controls="research-body"><span aria-hidden="true"></span></button>
     </header>
     <div class="disclosure-panel" id="research-body" hidden>
       <article class="entry" id="kias" data-start="2027-02">
-        <span class="date"><span class="date-range">Feb. 2027 – May 2027</span><span class="date-note">(Expected)</span></span>
+        <span class="date"><span class="date-range">{cv.kiasPeriod}</span><span class="date-note">{cv.expected}</span></span>
         <div class="entry-main">
           <header class="unit-heading">
-            <h3 id="kias-title"><a href="https://www.kias.re.kr/kias/people/faculty/viewMember.do?memberId=11096&amp;trget=listFaculty&amp;schoolsCd=C&amp;menuNo=408002&amp;pageIndex=" target="_blank" rel="noopener">Korea Institute for Advanced Study</a></h3>
+            <h3 id="kias-title"><a href="https://www.kias.re.kr/kias/people/faculty/viewMember.do?memberId=11096&amp;trget=listFaculty&amp;schoolsCd=C&amp;menuNo=408002&amp;pageIndex=" target="_blank" rel="noopener">{cv.kias}</a></h3>
             <button class="disclosure" hidden type="button" aria-labelledby="kias-title" aria-expanded="false" aria-controls="kias-body"><span aria-hidden="true"></span></button>
           </header>
           <div class="entry-body disclosure-panel" id="kias-body" hidden>
-            <div class="meta-row"><em class="role-name">Research Assistant</em><span class="advisor">Supervisor: <em>Hongseok Yang</em></span></div>
+            <div class="meta-row"><em class="role-name">{cv.assistantRole}</em><span class="advisor">{cv.supervisor}: <em lang="en">Hongseok Yang</em></span></div>
           </div>
         </div>
       </article>
 
       <article class="entry" id="plrg" data-start="2025-12">
-        <span class="date"><span class="date-range">Dec. 2025 – Present</span></span>
+        <span class="date"><span class="date-range">{cv.plrgPeriod}</span></span>
         <div class="entry-main">
           <header class="unit-heading">
-            <h3 id="plrg-title"><a href="https://plrg.kaist.ac.kr/" target="_blank" rel="noopener">Programming Language Research Group @ KAIST</a></h3>
+            <h3 id="plrg-title"><a href="https://plrg.kaist.ac.kr/" target="_blank" rel="noopener">{cv.plrg}</a></h3>
             <button class="disclosure" hidden type="button" aria-labelledby="plrg-title" aria-expanded="false" aria-controls="plrg-body"><span aria-hidden="true"></span></button>
           </header>
           <div class="entry-body disclosure-panel" id="plrg-body" hidden>
-            <div class="meta-row"><em class="role-name">Undergraduate Researcher</em><span class="advisor">Advisor: <em>Sukyoung Ryu</em></span></div>
+            <div class="meta-row"><em class="role-name">{cv.undergraduateRole}</em><span class="advisor">{cv.advisor}: <em lang="en">Sukyoung Ryu</em></span></div>
             <div class="projects">
               <article class="project" id="predicate-reformulation">
                 <header class="unit-heading">
-                  <h4 id="predicate-title">Verified agentic predicate reformulation</h4>
+                  <h4 id="predicate-title">{cv.predicateTitle}</h4>
                   <button class="disclosure" hidden type="button" aria-labelledby="predicate-title" aria-expanded="false" aria-controls="predicate-body"><span aria-hidden="true"></span></button>
                 </header>
                 <div class="project-body disclosure-panel" id="predicate-body" hidden>
-                  <p class="description">Developing verified agentic predicate reformulation for efficient property-based testing, where LLM agents rewrite input predicates and prove equivalence in Rocq, while QuickChick derives sound and complete generators, with a case study on P4 specification and implementations.</p>
-                  <div class="materials"><span class="materials-label">Materials</span><a class="button" href="https://github.com/jihongmin63/spec4pbt" target="_blank" rel="noopener" aria-label="Code for verified agentic predicate reformulation">Code</a></div>
+                  <p class="description">{cv.predicateDescription}</p>
+                  <div class="materials"><span class="materials-label">{cv.materials}</span><a class="button" href="https://github.com/jihongmin63/spec4pbt" target="_blank" rel="noopener" aria-label={cv.predicateCodeLabel}>{cv.code}</a></div>
                 </div>
               </article>
               <article class="project" id="specification-survey">
                 <header class="unit-heading">
-                  <h4 id="survey-title">Program execution from formal language specifications</h4>
+                  <h4 id="survey-title">{cv.surveyTitle}</h4>
                   <button class="disclosure" hidden type="button" aria-labelledby="survey-title" aria-expanded="false" aria-controls="survey-body"><span aria-hidden="true"></span></button>
                 </header>
                 <div class="project-body disclosure-panel" id="survey-body" hidden>
-                  <p class="description">Surveyed tools that execute programs from formal language specifications.</p>
-                  <div class="materials"><span class="materials-label">Materials</span><a class="button" href="https://jihongmin63.github.io/survey/" target="_blank" rel="noopener" aria-label="Website for the formal language specifications survey">Website</a></div>
+                  <p class="description">{cv.surveyDescription}</p>
+                  <div class="materials"><span class="materials-label">{cv.materials}</span><a class="button" href="https://jihongmin63.github.io/survey/" target="_blank" rel="noopener" aria-label={cv.surveyWebsiteLabel}>{cv.website}</a></div>
                 </div>
               </article>
             </div>
@@ -79,23 +81,23 @@ const base = import.meta.env.BASE_URL;
       </article>
 
       <article class="entry" id="ccnl" data-start="2025-06">
-        <span class="date"><span class="date-range">Jun. 2025 – Dec. 2025</span></span>
+        <span class="date"><span class="date-range">{cv.ccnlPeriod}</span></span>
         <div class="entry-main">
           <header class="unit-heading">
-            <h3 id="ccnl-title"><a href="https://yulkanglab.org/" target="_blank" rel="noopener">Computational Cognitive Neuroscience Lab</a></h3>
+            <h3 id="ccnl-title"><a href="https://yulkanglab.org/" target="_blank" rel="noopener">{cv.ccnl}</a></h3>
             <button class="disclosure" hidden type="button" aria-labelledby="ccnl-title" aria-expanded="false" aria-controls="ccnl-body"><span aria-hidden="true"></span></button>
           </header>
           <div class="entry-body disclosure-panel" id="ccnl-body" hidden>
-            <div class="meta-row"><em class="role-name">Undergraduate Researcher</em><span class="advisor">Advisor: <em>Yul HR Kang</em></span></div>
+            <div class="meta-row"><em class="role-name">{cv.undergraduateRole}</em><span class="advisor">{cv.advisor}: <em lang="en">Yul HR Kang</em></span></div>
             <div class="projects">
               <article class="project" id="loss-averse-exploration">
                 <header class="unit-heading">
-                  <h4 id="bandit-title">Loss-averse exploration in restless bandit tasks</h4>
+                  <h4 id="bandit-title">{cv.banditTitle}</h4>
                   <button class="disclosure" hidden type="button" aria-labelledby="bandit-title" aria-expanded="false" aria-controls="bandit-body"><span aria-hidden="true"></span></button>
                 </header>
                 <div class="project-body disclosure-panel" id="bandit-body" hidden>
-                  <p class="description">Proposed a model of loss-averse exploration in restless bandit tasks.</p>
-                  <div class="materials"><span class="materials-label">Materials</span><a class="button" href="https://github.com/jihongmin63/bandit25" target="_blank" rel="noopener" aria-label="Code for the loss-averse exploration model">Code</a></div>
+                  <p class="description">{cv.banditDescription}</p>
+                  <div class="materials"><span class="materials-label">{cv.materials}</span><a class="button" href="https://github.com/jihongmin63/bandit25" target="_blank" rel="noopener" aria-label={cv.banditCodeLabel}>{cv.code}</a></div>
                 </div>
               </article>
             </div>
@@ -107,21 +109,21 @@ const base = import.meta.env.BASE_URL;
 
   <section class="section" id="publications">
     <header class="unit-heading">
-      <h2 id="publications-title">Publications &amp; Presentations</h2>
+      <h2 id="publications-title">{cv.publications}</h2>
       <button class="disclosure" hidden type="button" aria-labelledby="publications-title" aria-expanded="false" aria-controls="publications-body"><span aria-hidden="true"></span></button>
     </header>
     <div class="disclosure-panel" id="publications-body" hidden>
       <article class="entry" id="pldi-tutorial">
-        <span class="date"><span class="date-range">June 2026</span></span>
+        <span class="date"><span class="date-range">{cv.publicationDate}</span></span>
         <div class="entry-main">
           <header class="unit-heading">
-            <h3 id="tutorial-title">Mechanized Specifications for Real-World Programming Languages</h3>
+            <h3 id="tutorial-title" lang="en">Mechanized Specifications for Real-World Programming Languages</h3>
             <button class="disclosure" hidden type="button" aria-labelledby="tutorial-title" aria-expanded="false" aria-controls="tutorial-body"><span aria-hidden="true"></span></button>
           </header>
           <div class="entry-body disclosure-panel" id="tutorial-body" hidden>
-            <p class="authors">Sukyoung Ryu, Seokhun Jeong, Jaehyun Lee, and <strong>Jihong Min</strong></p>
-            <p class="venue"><em>The 47th ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)</em>, Tutorial, June 2026.</p>
-            <div class="materials"><span class="materials-label">Materials</span><a class="button" href="https://pldi26.sigplan.org/details/pldi-2026-tutorials/5/Mechanized-Specifications-for-Real-World-Programming-Languages" target="_blank" rel="noopener">Tutorial</a></div>
+            <p class="authors" lang="en">Sukyoung Ryu, Seokhun Jeong, Jaehyun Lee, and <strong>Jihong Min</strong></p>
+            <p class="venue"><em lang="en">The 47th ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)</em>, {cv.tutorial}, {cv.publicationDate}.</p>
+            <div class="materials"><span class="materials-label">{cv.materials}</span><a class="button" href="https://pldi26.sigplan.org/details/pldi-2026-tutorials/5/Mechanized-Specifications-for-Real-World-Programming-Languages" target="_blank" rel="noopener">{cv.tutorial}</a></div>
           </div>
         </div>
       </article>
@@ -130,32 +132,32 @@ const base = import.meta.env.BASE_URL;
 
   <section class="section" id="education">
     <header class="unit-heading">
-      <h2 id="education-title">Education</h2>
+      <h2 id="education-title">{cv.education}</h2>
       <button class="disclosure" hidden type="button" aria-labelledby="education-title" aria-expanded="false" aria-controls="education-body"><span aria-hidden="true"></span></button>
     </header>
     <div class="disclosure-panel" id="education-body" hidden>
       <article class="entry" id="kaist-education" data-start="2024-02">
-        <span class="date"><span class="date-range">Feb. 2024 – Feb. 2030</span><span class="date-note">(Expected)</span></span>
+        <span class="date"><span class="date-range">{cv.kaistPeriod}</span><span class="date-note">{cv.expected}</span></span>
         <div class="entry-main">
           <header class="unit-heading">
-            <h3 id="kaist-title">KAIST (Korea Advanced Institute of Science and Technology)</h3>
+            <h3 id="kaist-title">{cv.kaist}</h3>
             <button class="disclosure" hidden type="button" aria-labelledby="kaist-title" aria-expanded="false" aria-controls="kaist-body"><span aria-hidden="true"></span></button>
           </header>
           <div class="entry-body disclosure-panel" id="kaist-body" hidden>
-            <p>Bachelor of Science, with Double Major in <em>Mathematical Sciences</em> and <em>Computer Science</em></p>
-            <p>Individually Designed Minor in <em>Computational Neuroscience</em></p>
-            <p>GPA: 4.03 / 4.3</p>
+            <p>{cv.degreeLead}<em>{cv.mathMajor}</em>{cv.majorJoin}<em>{cv.csMajor}</em>{cv.degreeTail}</p>
+            <p>{cv.minorLead}<em>{cv.minor}</em></p>
+            <p>{cv.gpa}</p>
           </div>
         </div>
       </article>
       <article class="entry" id="ksa-education" data-start="2021-02">
-        <span class="date"><span class="date-range">Feb. 2021 – Feb. 2024</span></span>
+        <span class="date"><span class="date-range">{cv.ksaPeriod}</span></span>
         <div class="entry-main">
           <header class="unit-heading">
-            <h3 id="ksa-title">Korea Science Academy of KAIST</h3>
+            <h3 id="ksa-title">{cv.ksa}</h3>
             <button class="disclosure" hidden type="button" aria-labelledby="ksa-title" aria-expanded="false" aria-controls="ksa-body"><span aria-hidden="true"></span></button>
           </header>
-          <div class="entry-body disclosure-panel" id="ksa-body" hidden><p>Gifted Science High School</p></div>
+          <div class="entry-body disclosure-panel" id="ksa-body" hidden><p>{cv.ksaDescription}</p></div>
         </div>
       </article>
     </div>
@@ -163,28 +165,28 @@ const base = import.meta.env.BASE_URL;
 
   <section class="section" id="honors">
     <header class="unit-heading">
-      <h2 id="honors-title">Honors and Awards</h2>
+      <h2 id="honors-title">{cv.honors}</h2>
       <button class="disclosure" hidden type="button" aria-labelledby="honors-title" aria-expanded="false" aria-controls="honors-body"><span aria-hidden="true"></span></button>
     </header>
     <div class="disclosure-panel" id="honors-body" hidden>
       <article class="entry" id="national-scholarship" data-start="2024">
-        <span class="date"><span class="date-range">2024 – Present</span></span>
+        <span class="date"><span class="date-range">{cv.scholarshipPeriod}</span></span>
         <div class="entry-main">
           <header class="unit-heading">
-            <h3 id="scholarship-title">National Scholarship for Science and Engineering</h3>
+            <h3 id="scholarship-title">{cv.nationalScholarship}</h3>
             <button class="disclosure" hidden type="button" aria-labelledby="scholarship-title" aria-expanded="false" aria-controls="scholarship-body"><span aria-hidden="true"></span></button>
           </header>
-          <div class="entry-body disclosure-panel" id="scholarship-body" hidden><p>Korean government scholarship for outstanding undergraduates in science and engineering.</p></div>
+          <div class="entry-body disclosure-panel" id="scholarship-body" hidden><p>{cv.nationalScholarshipDescription}</p></div>
         </div>
       </article>
       <article class="entry" id="presidential-fellowship" data-start="2024">
-        <span class="date"><span class="date-range">2024 – Present</span></span>
+        <span class="date"><span class="date-range">{cv.scholarshipPeriod}</span></span>
         <div class="entry-main">
           <header class="unit-heading">
-            <h3 id="fellowship-title">KAIST Presidential Fellowship</h3>
+            <h3 id="fellowship-title">{cv.fellowship}</h3>
             <button class="disclosure" hidden type="button" aria-labelledby="fellowship-title" aria-expanded="false" aria-controls="fellowship-body"><span aria-hidden="true"></span></button>
           </header>
-          <div class="entry-body disclosure-panel" id="fellowship-body" hidden><p>KAIST fellowship awarded to selected top students.</p></div>
+          <div class="entry-body disclosure-panel" id="fellowship-body" hidden><p>{cv.fellowshipDescription}</p></div>
         </div>
       </article>
     </div>
@@ -192,38 +194,38 @@ const base = import.meta.env.BASE_URL;
 
   <section class="section" id="service">
     <header class="unit-heading">
-      <h2 id="service-title">Service &amp; Leadership</h2>
+      <h2 id="service-title">{cv.service}</h2>
       <button class="disclosure" hidden type="button" aria-labelledby="service-title" aria-expanded="false" aria-controls="service-body"><span aria-hidden="true"></span></button>
     </header>
     <div class="disclosure-panel" id="service-body" hidden>
       <article class="entry" id="air-force" data-start="2027-05">
-        <span class="date"><span class="date-range">May 2027 – Feb. 2029</span><span class="date-note">(Expected)</span></span>
+        <span class="date"><span class="date-range">{cv.airForcePeriod}</span><span class="date-note">{cv.expected}</span></span>
         <div class="entry-main">
           <header class="unit-heading">
-            <h3 id="air-force-title">Republic of Korea Air Force</h3>
+            <h3 id="air-force-title">{cv.airForce}</h3>
             <button class="disclosure" hidden type="button" aria-labelledby="air-force-title" aria-expanded="false" aria-controls="air-force-body"><span aria-hidden="true"></span></button>
           </header>
-          <div class="entry-body disclosure-panel" id="air-force-body" hidden><p class="role">Cyber Systems Operations</p><p>Scheduled for 21 months of mandatory military service in the Electronic Computing specialty.</p></div>
+          <div class="entry-body disclosure-panel" id="air-force-body" hidden><p class="role">{cv.airForceRole}</p><p>{cv.airForceDescription}</p></div>
         </div>
       </article>
       <article class="entry" id="cs101" data-start="2026">
-        <span class="date"><span class="date-range">Fall 2026</span></span>
+        <span class="date"><span class="date-range">{cv.teachingPeriod}</span></span>
         <div class="entry-main">
           <header class="unit-heading">
-            <h3 id="cs101-title">CS101: Introduction to Programming (KAIST)</h3>
+            <h3 id="cs101-title">{cv.course}</h3>
             <button class="disclosure" hidden type="button" aria-labelledby="cs101-title" aria-expanded="false" aria-controls="cs101-body"><span aria-hidden="true"></span></button>
           </header>
-          <div class="entry-body disclosure-panel" id="cs101-body" hidden><p class="role">Teaching Assistant</p><p>Led weekly lab sessions for approximately 80 students; graded assignments and exams.</p></div>
+          <div class="entry-body disclosure-panel" id="cs101-body" hidden><p class="role">{cv.teachingRole}</p><p>{cv.teachingDescription}</p></div>
         </div>
       </article>
       <article class="entry" id="kaist-times" data-start="2024">
         <span class="date"><span class="date-range">2024 – 2025</span></span>
         <div class="entry-main">
           <header class="unit-heading">
-            <h3 id="times-title">KAIST Times</h3>
+            <h3 id="times-title">{cv.newspaper}</h3>
             <button class="disclosure" hidden type="button" aria-labelledby="times-title" aria-expanded="false" aria-controls="times-body"><span aria-hidden="true"></span></button>
           </header>
-          <div class="entry-body disclosure-panel" id="times-body" hidden><p class="role">Reporter, Section Chief</p><p>Covered campus and external affairs for the student newspaper of KAIST and Daejeon Innopolis.</p></div>
+          <div class="entry-body disclosure-panel" id="times-body" hidden><p class="role">{cv.newspaperRole}</p><p>{cv.newspaperDescription}</p></div>
         </div>
       </article>
     </div>
@@ -231,20 +233,20 @@ const base = import.meta.env.BASE_URL;
 
   <section class="section" id="skills">
     <header class="unit-heading">
-      <h2 id="skills-title">Skills</h2>
+      <h2 id="skills-title">{cv.skills}</h2>
       <button class="disclosure" hidden type="button" aria-labelledby="skills-title" aria-expanded="false" aria-controls="skills-body"><span aria-hidden="true"></span></button>
     </header>
     <div class="disclosure-panel" id="skills-body" hidden>
       <dl class="skills">
-        <div class="skill-row"><dt>Programming</dt><dd>Python, OCaml, C</dd></div>
-        <div class="skill-row"><dt>Proof Assistants</dt><dd>Rocq, Lean 4</dd></div>
-        <div class="skill-row"><dt>Specification</dt><dd>SpecTec</dd></div>
-        <div class="skill-row"><dt>Languages</dt><dd>Korean (Native), English (TOEFL iBT 98; CEFR C1)</dd></div>
+        <div class="skill-row"><dt>{cv.programming}</dt><dd>Python, OCaml, C</dd></div>
+        <div class="skill-row"><dt>{cv.proofAssistants}</dt><dd>Rocq, Lean 4</dd></div>
+        <div class="skill-row"><dt>{cv.specification}</dt><dd>SpecTec</dd></div>
+        <div class="skill-row"><dt>{cv.languages}</dt><dd>{cv.languageSkills}</dd></div>
       </dl>
     </div>
   </section>
   <footer class="footer">
-    <span>CV updated December 2, 2026</span>
+    <span>{cv.updated}</span>
     <nav class="other-pages" lang={lang} aria-label={lang === 'ko' ? '다른 페이지와 언어' : 'Other pages and languages'}>
       <a href={localizedPath(lang, 'cinema', base)}>{c.cinema}</a>
       <a href={localizedPath(lang, 'writing', base)}>{c.writing}</a>

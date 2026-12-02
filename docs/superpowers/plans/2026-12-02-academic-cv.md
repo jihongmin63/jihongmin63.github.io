@@ -35,7 +35,7 @@
 - Update `tests/site.test.mjs`; create `tests/cv-disclosures.test.mjs` using a minimal real DOM fixture.
 
 **Interfaces:**
-- `AcademicCV` takes `lang` (`ko` or `en`) and renders the approved English CV plus localized footer destinations.
+- `AcademicCV` takes `lang` (`ko` or `en`) and renders the CV in the selected language plus localized footer destinations.
 - `initCvDisclosures(document, window)` initializes `.disclosure` buttons and same-page anchors within `[data-cv]`.
 - Each button names its panel with `aria-controls`; `aria-expanded` and `hidden` stay synchronized.
 
