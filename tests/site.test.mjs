@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseHTML } from 'linkedom';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const page = (path) => readFile(join(root, 'dist', path, 'index.html'), 'utf8');
@@ -37,17 +38,46 @@ test('static build produces the home and all three pages in both languages', asy
   assert.match(await page(''), /ko\//);
 });
 
-test('home keeps the flippable card and its section links in both languages', async () => {
+test('home renders the CV with collapsed disclosures, inline Skills, and preserved destinations', async () => {
   for (const [lang, other] of [['ko', 'en'], ['en', 'ko']]) {
     const html = await page(lang);
-    assert.match(html, /data-flip-card/);
-    assert.match(html, /<button[^>]+data-flip-button/);
+    const { document } = parseHTML(html);
+    const cv = document.querySelector('[data-cv]');
+    assert.ok(cv, 'The home must render the academic CV');
+    const controls = [...cv.querySelectorAll('.disclosure')];
+    assert.equal(controls.length, 19);
+    for (const control of controls) {
+      assert.equal(control.hidden, true, 'An unenhanced page must not expose inert controls');
+      assert.equal(control.getAttribute('aria-expanded'), 'false');
+      assert.equal(document.getElementById(control.getAttribute('aria-controls')).hidden, true);
+      assert.ok(document.getElementById(control.getAttribute('aria-labelledby')));
+    }
+    assert.equal(cv.querySelector('.position').getAttribute('href'), '#plrg');
+    assert.equal(cv.querySelector('#skills button'), null);
+    assert.equal(cv.querySelectorAll('#skills dt').length, 4);
+    assert.equal(cv.querySelectorAll('#skills dd').length, 4);
+    assert.match(cv.textContent, /Korean government scholarship for outstanding undergraduates/);
+    assert.match(cv.textContent, /KAIST fellowship awarded to selected top students/);
+    assert.match(cv.textContent, /prove equivalence in Rocq/);
+    assert.equal(cv.querySelector('#plrg-title a').getAttribute('href'), 'https://plrg.kaist.ac.kr/');
+    assert.equal(cv.querySelector('#ccnl-title a').getAttribute('href'), 'https://yulkanglab.org/');
     assert.match(html, new RegExp(`href="/${other}/"`));
-    for (const section of ['research', 'cinema', 'writing']) {
+    for (const section of ['cinema', 'writing']) {
       assert.match(html, new RegExp(`href="/${lang}/${section}/"`));
     }
     assert.match(html, /Jihong_Min_CV_2026_\.pdf/);
-    assert.match(html, /class="card-face card-back"[^>]+aria-hidden="true"[^>]+inert/);
+    for (const font of ['LinLibertine_R.otf', 'LinBiolinum_R.otf']) {
+      assert.match(html, new RegExp(font.replace('.', '\\.')));
+      assert.equal((await readFile(join(root, 'dist/fonts/libertine', font))).subarray(0, 4).toString(), 'OTTO');
+    }
+  }
+});
+
+test('legacy research addresses lead to the CV research section', async () => {
+  for (const lang of ['ko', 'en']) {
+    const html = await page(`${lang}/research`);
+    assert.match(html, new RegExp(`url=/${lang}/#research`));
+    assert.match(html, new RegExp(`href="/${lang}/#research"`));
   }
 });
 

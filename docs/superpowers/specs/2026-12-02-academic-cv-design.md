@@ -1,0 +1,30 @@
+# Academic CV website
+
+The user approved the final academic CV preview on December 2, 2026 and requested implementation, commit, and push to the existing GitHub Pages repository. This document records that approved design and the final corrections.
+
+## Intent and content
+
+Present Ji-hong Min's academic CV faithfully, without added promotional copy or tags. Use the December 2 PDF supplied by the user. Preserve its descriptions, scholarship details, research materials, dates, and links. Keep the existing cinema and writing content accessible.
+
+## Approved presentation
+
+- White document with an outer border, Linux Libertine body and Linux Biolinum headings/dates from the CV.
+- Introduction followed by a Current position link. Clicking anywhere on that link goes to PLRG within this page, opening its ancestors and research content.
+- Dates beside titles in a separate column; title-to-role spacing must not grow with multi-line dates.
+- Consistent section rules, indentation and heading weights. No vertical content rules or rule above Materials.
+- Research institution names link to their existing websites; materials remain buttons. Advisor/Supervisor labels use the person's name without `Prof.`.
+- A right-aligned plus/minus control on each section, CV entry and research project. All start collapsed on an ordinary visit. Explicit fragment navigation opens its target and necessary content.
+- Skills has no collapse controls. Only labels are bold; each value follows its label inline with a gap, wrapping naturally only when necessary.
+- All content remains available without JavaScript and when printed. Respect reduced motion and keyboard navigation.
+
+## Approaches considered
+
+The iterative previews compared a CV-first layout with a research explorer, then section-level, project-level and selective lab-level disclosure. The user chose the CV-first document and subsequently requested disclosure at all levels, with Skills as the exception. The final preview is `.superpowers/brainstorm/1837-1796197555/content/academic-refined-v5.html`, supplemented by the collapsed-default and inline-Skills requests above.
+
+## Integration decisions
+
+Reuse Astro and the existing `/ko/` and `/en/` entry points; retain the root redirect. Render the CV's approved English text in a `lang="en"` region. Keep legacy cinema/writing routes and language navigation accessible through a compact footer. Redirect legacy research routes to the corresponding home research fragment rather than keeping outdated research text. Update the PDF at its existing public URL. Do not introduce Sites hosting or change deployment credentials/workflows.
+
+## Validation
+
+Cover collapsed initial state, independent nested controls, fragment navigation including repeated navigation, malformed/missing fragments, Skills remaining visible, content preservation and public assets. Run the complete test suite and static build, review the final diff, push to `origin/main`, and check the resulting deployment when accessible.

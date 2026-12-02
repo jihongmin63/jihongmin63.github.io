@@ -12,7 +12,11 @@ npm test
 npm run dev
 ```
 
-`npm run build`는 `dist/`에 게시 파일을 만든다. `/`에서 한국어 홈으로 이동한다. 홈의 명함을 누르거나 뒤집기 버튼을 사용하면 뒷면에서 연구·영화·글로 이동할 수 있다. 언어 전환은 같은 페이지의 다른 언어 버전으로 연결된다. 사이트 소개와 연구 문구는 `src/lib/copy.mjs`에서 관리한다. CV는 `public/Jihong_Min_CV_2026_.pdf`다.
+`npm run build`는 `dist/`에 게시 파일을 만든다. `/`에서 `/ko/` 홈으로 이동한다. 홈은 CV 원문의 영어 내용을 보여주는 문서 형태이며, 영화·글과 언어 전환은 하단 링크에서 접근한다. 기존 `/ko/research/`, `/en/research/` 주소는 해당 언어 홈의 Research Experience로 연결된다.
+
+CV 내용은 `src/components/AcademicCV.astro`, 디자인은 `src/styles/cv.css`, 펼침과 내부 이동은 `src/lib/cv-disclosures.mjs`에서 관리한다. 모든 펼침 항목은 기본적으로 접혀 있으며, Current position이나 특정 항목의 주소로 접근하면 해당 내용이 열린다. Skills는 항목명만 굵게 표시하는 항상 보이는 목록이다. JavaScript가 없거나 인쇄할 때는 전체 내용이 표시된다.
+
+CV 파일은 `public/Jihong_Min_CV_2026_.pdf`이며 2026년 12월 2일 제공본을 사용한다. Linux Libertine·Linux Biolinum 폰트와 배포 라이선스는 `public/fonts/libertine/`에 있다. CV를 갱신할 때 PDF, 홈의 내용 및 업데이트 날짜를 함께 수정한다. 영화·글 페이지의 번역 문구는 `src/lib/copy.mjs`에서 관리한다.
 
 ## 영화 목록 갱신
 
@@ -40,4 +44,4 @@ Actions의 **Sync Instagram and deploy**를 수동 실행해 첫 조회를 확�
 
 저장소 **Settings → Pages → Build and deployment**에서 Source를 **GitHub Actions**로 선택한다. `main`에 푸시하면 **Deploy site**가 테스트·빌드 후 `dist/`를 게시한다. Instagram 예약 작업은 스냅샷이 바뀐 경우 그것만 커밋하고 같은 실행에서 사이트를 빌드·배포한다. GitHub Actions의 기본 토큰으로 만든 커밋은 다른 push 워크플로를 자동 시작하지 않으므로 동기화 워크플로에 배포 단계가 포함되어 있다.
 
-직접 만든 영화와 영상 링크는 `src/pages/[lang]/cinema.astro`, 연구 소개는 `src/lib/copy.mjs`에서 관리한다. 별도 연구 코드 링크는 아직 제공되지 않아 임의의 항목으로 채우지 않았다. 읽기 기록과 소유자 추가 화면은 후속 범위다.
+직접 만든 영화와 영상 링크는 `src/pages/[lang]/cinema.astro`, 연구 소개와 자료 링크는 `src/components/AcademicCV.astro`에서 관리한다. 읽기 기록과 소유자 추가 화면은 후속 범위다.
