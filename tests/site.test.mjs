@@ -44,7 +44,7 @@ test('home renders the CV with collapsed disclosures, inline Skills, and preserv
     assert.ok(cv, 'The home must render the academic CV');
     assert.equal(cv.getAttribute('lang'), lang);
     const controls = [...cv.querySelectorAll('.disclosure')];
-    assert.equal(controls.length, 20);
+    assert.equal(controls.length, 21);
     for (const control of controls) {
       assert.equal(control.hidden, true, 'An unenhanced page must not expose inert controls');
       assert.equal(control.getAttribute('aria-expanded'), 'false');
