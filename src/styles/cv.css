@@ -18,15 +18,14 @@ em{font-style:italic}
 .cv-sheet:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
 .profile{padding-bottom:30px}
 .profile-top{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
-h1,.date,.position-label,.footer{font-family:"Linux Biolinum",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+h1,h2,.date,.contact,.materials,.position-label,.footer{font-family:"Linux Biolinum",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 h1{font-size:46px;line-height:1.1;font-weight:400}
-h2{font-size:23px;line-height:1.4;font-weight:400;font-variant-caps:small-caps;letter-spacing:.05em}
-h2:lang(ko){font-weight:700;letter-spacing:0}
+h2{font-size:22px;line-height:1.4;font-weight:700;letter-spacing:.02em;color:#383838}
 h3{font-size:19px;line-height:1.45;font-weight:700}
 h3>a{color:inherit;text-decoration-color:#b0b0b0}
 h3>a:hover{text-decoration-color:currentColor}
 h4{font-size:18px;line-height:1.5;font-weight:700}
-.contact{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:18px}
+.contact{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:16px}
 a:focus-visible{outline:2px solid var(--link);outline-offset:4px}
 .intro{font-size:19px;line-height:1.7;margin-top:28px}
 .position{display:grid;grid-template-columns:156px minmax(0,1fr);align-items:center;gap:8px 22px;margin-top:25px;padding:12px 16px;border:1px solid var(--border);border-radius:4px;text-decoration:none;color:inherit}
@@ -55,7 +54,7 @@ a:focus-visible{outline:2px solid var(--link);outline-offset:4px}
 .project-body{margin:8px 0 0 16px}
 .description{line-height:1.7}
 /* Links to code and other materials read as bracketed text, as in a paper's reference list. */
-.materials{margin-top:6px;font-size:17px}
+.materials{margin-top:6px;font-size:15px}
 .materials a::before{content:"[";content:"[" / ""}
 .materials a::after{content:"]";content:"]" / ""}
 .authors,.venue{font-size:17px;line-height:1.65}
