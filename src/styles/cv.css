@@ -5,58 +5,46 @@
 @font-face{font-family:"Linux Biolinum";src:url('/fonts/libertine/LinBiolinum_R.otf') format('opentype');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Linux Biolinum";src:url('/fonts/libertine/LinBiolinum_RB.otf') format('opentype');font-style:normal;font-weight:700;font-display:swap}
 
-:root{font-family:"Linux Libertine",Georgia,"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",serif;font-size:18px;line-height:1.65;font-synthesis:none;color-scheme:light;color:#242424;background:#f1f2f4;--muted:#536070;--line:#d6d8dc;--link:#2d3750;--button-line:#b5beca;--date-width:178px;--column-gap:28px;--indent:20px}
+/* Neutral greys and a single link colour. */
+:root{font-family:"Linux Libertine",Georgia,"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",serif;font-size:18px;line-height:1.65;font-synthesis:none;color-scheme:light;color:#222;background:#f2f2f2;--muted:#666;--faint:#757575;--line:#dcdcdc;--border:#c4c4c4;--border-hover:#8a8a8a;--link:#8a2b1a;--date-width:178px;--column-gap:28px;--indent:20px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:25px}
 body{margin:0}
 h1,h2,h3,h4,p{margin:0}
-button{font:inherit;color:inherit}
-a{color:var(--link)}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
 strong,b{font-weight:700}
 em{font-style:italic}
-[hidden]{display:none!important}
-.cv-sheet{width:min(1120px,calc(100% - 64px));margin:36px auto;padding:52px 64px 0;background:#fff;border:1px solid #b8bdc6;box-shadow:0 3px 15px #202c3c08}
+.cv-sheet{width:min(1120px,calc(100% - 64px));margin:36px auto;padding:52px 64px 0;background:#fff;border:1px solid var(--border);box-shadow:0 3px 15px #0000000a}
 .cv-sheet:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
 .profile{padding-bottom:30px}
-.profile-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-h1,h2,.date,.button,.position-label,.disclosure,.footer{font-family:"Linux Biolinum",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.profile-top{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+h1,.date,.position-label,.footer{font-family:"Linux Biolinum",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 h1{font-size:46px;line-height:1.1;font-weight:400}
-h2{font-size:22px;line-height:1.4;font-weight:700;letter-spacing:.02em;color:#383838}
+h2{font-size:23px;line-height:1.4;font-weight:400;font-variant-caps:small-caps;letter-spacing:.05em}
+h2:lang(ko){font-weight:700;letter-spacing:0}
 h3{font-size:19px;line-height:1.45;font-weight:700}
-h3>a{text-decoration-thickness:1px;text-underline-offset:.14em}
+h3>a{color:inherit;text-decoration-color:#b0b0b0}
+h3>a:hover{text-decoration-color:currentColor}
 h4{font-size:18px;line-height:1.5;font-weight:700}
-.contact{display:flex;gap:10px;flex-wrap:wrap}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:6px 12px;border:1px solid var(--button-line);border-radius:4px;background:#fff;color:var(--link);font-size:15px;line-height:1.3;text-decoration:none;white-space:nowrap;cursor:pointer}
-.button:hover{background:#eef2f6;border-color:#7e8da2}
-.contact .button{min-height:38px;padding:7px 15px;font-size:16px}
-.button.primary{background:var(--link);border-color:var(--link);color:#fff}
-.button.primary:hover{background:#414f68}
-a:focus-visible,button:focus-visible{outline:2px solid #426797;outline-offset:4px}
+.contact{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:18px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:4px}
 .intro{font-size:19px;line-height:1.7;margin-top:28px}
-.position{display:grid;grid-template-columns:156px minmax(0,1fr);align-items:center;gap:8px 22px;margin-top:25px;padding:12px 16px;border:1px solid var(--button-line);border-radius:4px;text-decoration:none;color:inherit}
-.position:hover{background:#f5f7f9;border-color:#7e8da2}
+.position{display:grid;grid-template-columns:156px minmax(0,1fr);align-items:center;gap:8px 22px;margin-top:25px;padding:12px 16px;border:1px solid var(--border);border-radius:4px;text-decoration:none;color:inherit}
+.position:hover{background:#f7f7f7;border-color:var(--border-hover)}
 .position-label{font-size:16px;font-weight:700}
 .position-copy{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;line-height:1.5}
 .position-affiliation{color:var(--link)}
-
-/* One heading-and-control pattern at every level; controls share the right edge. */
-.unit-heading{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:16px;align-items:start}
-.unit-heading>:first-child{min-width:0}
-.disclosure{display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--button-line);border-radius:4px;background:#fff;color:var(--link);font-size:22px;font-weight:400;line-height:1;cursor:pointer}
-.disclosure>span::before{content:'+'}
-.disclosure[aria-expanded="true"]>span::before{content:'−'}
-.disclosure:hover{background:#eef2f6;border-color:#7e8da2}
 .section{border-top:1px solid var(--line);padding:27px 0 29px}
-.section>.disclosure-panel{margin-top:21px}
+.section>h2{margin-bottom:21px}
 
 /* Dates have their own column, so a long period cannot push the role downward. */
 .entry{display:grid;grid-template-columns:var(--date-width) minmax(0,1fr);gap:var(--column-gap);align-items:start}
 .entry+.entry{margin-top:29px}
 .entry-main{min-width:0}
 .entry-body{margin:4px 0 0 var(--indent)}
-.date{font-family:"Linux Biolinum",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.01em;color:var(--muted);line-height:1.55;padding-top:2px}
+.date{font-size:16px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.01em;color:var(--muted);line-height:1.55;padding-top:2px}
 .date-range{display:block}
-.date-note{display:block;font-size:14px;margin-top:3px;color:#646d79}
+.date-note{display:block;font-size:14px;margin-top:3px;color:var(--faint)}
 .entry-body>p+p{margin-top:8px}
 .meta-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:11px 40px;line-height:1.6}
 .role-name{min-width:190px;font-size:18px}
@@ -66,10 +54,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #426797;outline-offset:4p
 .project+.project{margin-top:20px}
 .project-body{margin:8px 0 0 16px}
 .description{line-height:1.7}
-.materials{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:14px}
-.materials-label{font-size:16px;color:#53565e}
+/* Links to code and other materials read as bracketed text, as in a paper's reference list. */
+.materials{margin-top:6px;font-size:17px}
+.materials a::before{content:"[";content:"[" / ""}
+.materials a::after{content:"]";content:"]" / ""}
 .authors,.venue{font-size:17px;line-height:1.65}
-.venue{color:#45484e}
+.venue{color:#444}
 .skills{margin:0}
 .skill-row+.skill-row{margin-top:8px}
 .skills dt,.skills dd{display:inline}
@@ -94,29 +84,24 @@ a:focus-visible,button:focus-visible{outline:2px solid #426797;outline-offset:4p
 @media(max-width:640px){
   :root{--indent:15px}
   .cv-sheet{width:calc(100% - 24px);margin:12px auto;padding:28px 22px 0;box-shadow:none}
-  .profile-top{align-items:flex-start;flex-direction:column;gap:21px}
+  .profile-top{align-items:flex-start;flex-direction:column;gap:14px}
   h1{font-size:42px}
   .position{grid-template-columns:1fr;gap:7px;margin-top:24px;padding:12px 14px}
   .position-copy{column-gap:14px}
   .section{padding:24px 0 27px}
-  .section>.disclosure-panel{margin-top:18px}
+  .section>h2{margin-bottom:18px}
   .entry{grid-template-columns:minmax(0,1fr);row-gap:7px}
   .entry-body{margin-top:4px}
   .date{padding:0}
   .date-range,.date-note{display:inline}
   .date-note{margin-left:7px;font-size:14px}
-  .unit-heading{grid-template-columns:minmax(0,1fr) 34px;gap:12px}
-  .disclosure{width:34px;height:34px}
   .meta-row{gap:10px}
   .project-body{margin-left:12px}
-  .button{min-height:40px}
   .footer{padding-bottom:25px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
   :root{background:#fff}
   .cv-sheet{width:100%;margin:0;padding:0;border:0;box-shadow:none}
-  .disclosure-panel[hidden]{display:block!important}
-  .unit-heading{grid-template-columns:1fr}
-  .disclosure,.skip{display:none}
+  .skip{display:none}
 }

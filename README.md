@@ -14,7 +14,7 @@ npm run dev
 
 `npm run build`는 `dist/`에 게시 파일을 만든다. `/`에서 기본 언어인 `/en/` 홈으로 이동한다. KO 홈은 한국어 번역본, EN 홈은 영어 원문을 보여준다. 인명과 논문의 공식 제목은 원문을 유지한다. 우측 상단에 고정된 지구본 버튼으로 한·영을 전환하며, 현재 섹션 주소를 유지한다. 기존 `/ko/research/`, `/en/research/` 주소는 해당 언어 홈의 연구 경력으로 연결된다.
 
-CV 문구와 번역은 `src/lib/cv-copy.mjs`, 문서 구조는 `src/components/AcademicCV.astro`, 디자인은 `src/styles/cv.css`, 펼침과 내부 이동은 `src/lib/cv-disclosures.mjs`에서 관리한다. 모든 펼침 항목은 기본적으로 접혀 있으며, 현재 소속이나 특정 항목의 주소로 접근하면 해당 내용이 열린다. 기술(Skills)은 섹션 전체만 여닫을 수 있고, 개별 항목은 항목명만 굵게 표시하며 내용을 옆에 이어 쓰는 목록이다. JavaScript가 없거나 인쇄할 때는 전체 내용이 표시된다.
+CV 문구와 번역은 `src/lib/cv-copy.mjs`, 문서 구조는 `src/components/AcademicCV.astro`, 디자인은 `src/styles/cv.css`에서 관리한다. 모든 내용은 접지 않고 처음부터 펼쳐 보여 주며, JavaScript 없이 동작한다. 연락처와 자료(코드·웹사이트 등)는 버튼이 아닌 텍스트 링크로, 자료 링크는 `[Code]`처럼 대괄호로 표시한다. 색은 무채색 회색과 링크용 적갈색(`#8a2b1a`) 하나만 쓴다. 기술(Skills)은 항목명만 굵게 표시하며 내용을 옆에 이어 쓰는 목록이다.
 
 CV 파일은 `public/Jihong_Min_CV_2026_.pdf`이며 2026년 12월 2일 제공본을 사용한다. Linux Libertine·Linux Biolinum 폰트와 배포 라이선스는 `public/fonts/libertine/`에 있다. CV를 갱신할 때 PDF, 홈의 내용 및 업데이트 날짜를 함께 수정한다. 영화·글 페이지의 번역 문구는 `src/lib/copy.mjs`에서 관리한다.
 

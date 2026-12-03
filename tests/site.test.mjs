@@ -36,37 +36,35 @@ test('static build produces the CV home and research redirect in both languages'
   assert.match(await page(''), /en\//);
 });
 
-test('home renders the CV with collapsed disclosures, inline Skills, and preserved destinations', async () => {
+test('home renders the whole CV without disclosures, with text links and preserved destinations', async () => {
   for (const [lang, other] of [['ko', 'en'], ['en', 'ko']]) {
     const html = await page(lang);
     const { document } = parseHTML(html);
     const cv = document.querySelector('[data-cv]');
     assert.ok(cv, 'The home must render the academic CV');
     assert.equal(cv.getAttribute('lang'), lang);
-    const controls = [...cv.querySelectorAll('.disclosure')];
-    assert.equal(controls.length, 21);
-    for (const control of controls) {
-      assert.equal(control.hidden, true, 'An unenhanced page must not expose inert controls');
-      assert.equal(control.getAttribute('aria-expanded'), 'false');
-      assert.equal(document.getElementById(control.getAttribute('aria-controls')).hidden, true);
-      assert.ok(document.getElementById(control.getAttribute('aria-labelledby')));
+    assert.equal(cv.querySelectorAll('button, .disclosure, .disclosure-panel, [hidden]').length, 0, 'Every entry is shown without controls');
+    assert.equal(cv.querySelectorAll('.button').length, 0, 'Links are text, not buttons');
+    assert.deepEqual([...cv.querySelectorAll('.contact a')].map((link) => link.textContent), [lang === 'ko' ? '이메일' : 'Email', 'GitHub', 'CV']);
+    assert.equal(cv.querySelectorAll('.materials a').length, 5);
+    for (const id of ['research', 'publications', 'education', 'honors', 'service', 'skills']) {
+      assert.ok(cv.querySelector(`#${id} > h2#${id}-title`), `${id} keeps its heading`);
     }
+    assert.equal(cv.querySelectorAll('#research .project').length, 4);
     assert.equal(cv.querySelector('.position').getAttribute('href'), '#plrg');
-    assert.equal(cv.querySelectorAll('#skills button').length, 1);
-    assert.equal(cv.querySelector('#skills button').getAttribute('aria-controls'), 'skills-body');
-    assert.equal(cv.querySelector('#skills-body button'), null);
+    assert.ok(cv.querySelector('#plrg'));
     assert.equal(cv.querySelectorAll('#skills dt').length, 4);
     assert.equal(cv.querySelectorAll('#skills dd').length, 4);
     if (lang === 'ko') {
       assert.equal(cv.querySelector('#research-title').textContent, '연구 경력');
-      assert.match(cv.textContent, /이공계 우수 학부생에게 수여하는 대한민국 정부 장학금/);
-      assert.match(cv.textContent, /KAIST에서 선발한 우수 학생에게 수여하는 장학금/);
-      assert.match(cv.textContent, /Rocq에서 동치성을 증명/);
+      assert.match(cv.textContent, /대한민국 정부가 이공계 우수 학부생에게 주는 장학금/);
+      assert.match(cv.textContent, /KAIST가 우수 학생을 선발해 주는 장학금/);
+      assert.match(cv.textContent, /동치임을 Rocq로 증명/);
     } else {
       assert.equal(cv.querySelector('#research-title').textContent, 'Research Experience');
-      assert.match(cv.textContent, /Korean government scholarship for outstanding undergraduates/);
-      assert.match(cv.textContent, /KAIST fellowship awarded to selected top students/);
-      assert.match(cv.textContent, /prove equivalence in Rocq/);
+      assert.match(cv.textContent, /Given by the Korean government to outstanding undergraduates/);
+      assert.match(cv.textContent, /Given by KAIST to selected top students/);
+      assert.match(cv.textContent, /prove each rewrite equivalent in Rocq/);
     }
     assert.equal(cv.querySelector('#plrg-title a').getAttribute('href'), 'https://plrg.kaist.ac.kr/');
     assert.equal(cv.querySelector('#ccnl-title a').getAttribute('href'), 'https://yulkanglab.org/');
